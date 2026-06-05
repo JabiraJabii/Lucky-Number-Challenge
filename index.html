@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<title>Jabira's Number Guessing Game</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#4facfe,#00f2fe);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.game-box{
+    background:white;
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+    text-align:center;
+    width:350px;
+}
+
+h1{
+    color:#333;
+    margin-bottom:10px;
+}
+
+p{
+    color:#666;
+}
+
+input{
+    width:180px;
+    padding:12px;
+    font-size:18px;
+    border:2px solid #ddd;
+    border-radius:8px;
+}
+
+button{
+    margin-top:15px;
+    padding:12px 20px;
+    font-size:16px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    color:white;
+}
+
+.check-btn{
+    background:#28a745;
+}
+
+.check-btn:hover{
+    background:#218838;
+}
+
+.reset-btn{
+    background:#007bff;
+    margin-left:10px;
+}
+
+.reset-btn:hover{
+    background:#0056b3;
+}
+
+#result{
+    margin-top:20px;
+    font-size:22px;
+    font-weight:bold;
+}
+
+#score{
+    margin-top:15px;
+    font-size:18px;
+    color:#444;
+}
+
+.footer{
+    margin-top:25px;
+    font-size:14px;
+    color:#888;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="game-box">
+
+<h1>🎮 Lucky Number Challenge</h1>
+
+<p>Guess a number between 1 and 100</p>
+
+<input type="number" id="guess">
+
+<br>
+
+<button class="check-btn" onclick="checkNumber()">
+Check
+</button>
+
+<button class="reset-btn" onclick="location.reload()">
+New Game
+</button>
+
+<div id="result"></div>
+
+<div id="score">
+Score: 10
+</div>
+
+<div class="footer">
+Created by Jabira
+</div>
+
+</div>
+
+<script>
+
+let secretNumber = Math.floor(Math.random() * 100) + 1;
+let score = 10;
+
+function checkNumber(){
+
+    let userNumber =
+    document.getElementById("guess").value;
+
+    if(userNumber == secretNumber){
+
+        document.getElementById("result").innerHTML =
+        "<span style='color:green'>🎉 Correct! You Win!</span>";
+
+    }
+
+    else if(userNumber > secretNumber){
+
+        score--;
+
+        document.getElementById("result").innerHTML =
+        "<span style='color:red'>📈 Too High!</span>";
+
+        document.getElementById("score").innerHTML =
+        "Score: " + score;
+
+    }
+
+    else{
+
+        score--;
+
+        document.getElementById("result").innerHTML =
+        "<span style='color:orange'>📉 Too Low!</span>";
+
+        document.getElementById("score").innerHTML =
+        "Score: " + score;
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
